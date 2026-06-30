@@ -33,7 +33,7 @@ load_dotenv()  # reads .env in the current directory, if present
 
 from llama_index.core import SimpleDirectoryReader, Document
 
-from loader import build_file_extractor_map
+from ingestion.loader import build_file_extractor_map
 
 DATA_DIR = Path(os.environ.get("KB_DATA_DIR", "./data"))
 MANIFEST_PATH = Path(os.environ.get("KB_MANIFEST_PATH", "./storage/manifest.json"))
