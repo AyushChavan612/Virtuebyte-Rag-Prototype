@@ -1,0 +1,34 @@
+# Core - just for the Document object and SimpleDirectoryReader, no LLM/embedding code
+# Also provides SentenceSplitter for chunking (used in chunk_run.py) -
+# this is pure text-splitting logic, no embedding model or API key needed.
+llama-index-core>=0.12.0
+llama-index-readers-file>=0.4.0
+
+# Loads variables from a .env file into the environment - used by every
+# script (loader_run.py, web_loader_run.py, chunk_run.py, embed_run.py)
+python-dotenv>=1.0.1
+
+# File format parsing dependencies (these are what actually read each format)
+docx2txt>=0.8          # .docx
+python-pptx>=0.6.23    # .pptx
+openpyxl>=3.1.2        # .xlsx
+pyyaml>=6.0.1           # .yaml
+striprtf>=0.0.26        # .rtf
+beautifulsoup4>=4.12.3  # .html
+lxml>=5.2.0             # .xml
+
+# Note: NOT installing OpenAI/Gemini/vector-store packages yet.
+# This stage only loads and parses files into Document objects - no
+# embedding model or database is needed for that.
+
+# Website source (company website scraping)
+requests>=2.32.0       # fetching pages
+trafilatura>=1.12.0    # clean main-content extraction (strips nav/ads/footers)
+beautifulsoup4>=4.12.3 # used as a fallback link-crawler if no sitemap.xml exists
+
+# Embedding (Gemini) + vector store (Supabase Postgres / pgvector)
+llama-index-embeddings-google-genai>=0.5.0
+llama-index-llms-google-genai>=0.5.0
+llama-index-vector-stores-postgres>=0.8.0
+psycopg2-binary>=2.9.9   # Postgres driver used under the hood
+sqlalchemy>=2.0.0         # used to parse the Supabase connection string
